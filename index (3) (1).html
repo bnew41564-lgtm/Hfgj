@@ -4,58 +4,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>free-fire-diamond</title>
-
+<title>Diamond King Store</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f0f2f5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  margin: 0;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d18;
+ color:white;
 }
-.container {
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  width: 85%;
-  max-width: 350px;
-  box-shadow: 0 4px 15px #0002;
+header{
+ padding:22px;
+ text-align:center;
+ background:#111b2e;
+ border-bottom:2px solid #e9b638;
 }
-h2 {
-  text-align: center;
+header h1{color:#ffc83d;margin:0}
+.container{
+ max-width:900px;
+ margin:auto;
+ padding:20px;
 }
-input, button {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 13px;
-  margin: 9px 0;
-  border-radius: 7px;
+.login{
+ max-width:400px;
+ margin:65px auto;
+ padding:30px;
+ background:#142039;
+ border:1px solid #35435c;
+ border-radius:18px;
+ text-align:center;
 }
-input {
-  border: 1px solid #ccc;
+input,select{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border-radius:8px;
+ border:1px solid #3b4963;
+ background:#0b1425;
+ color:white;
 }
-button {
-  background: #1877f2;
-  color: white;
-  border: none;
-  font-size: 16px;
-  cursor: pointer;
+button{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:8px;
+ background:#e9b638;
+ color:#111;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:10px;
 }
-.note {
-  text-align: center;
-  color: #777;
-  font-size: 12px;
+.hidden{display:none}
+.packages{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:15px;
+}
+.card{
+ padding:20px;
+ text-align:center;
+ border-radius:13px;
+ background:#15233c;
+ border:1px solid #35435c;
+}
+.card h3{color:#54caff}
+.price{color:#ffc83d;font-size:22px}
+.panel{
+ margin-top:22px;
+ padding:20px;
+ border-radius:13px;
+ background:#15233c;
+}
+h2{color:#ffc83d}
+.logout{
+ background:#a83232;
+ color:white;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#8993a5;
 }
 </style>
 </head>
-
 <body>
 
-<div class="container">
-  <h2>Email Login </h2>
+<header>
+<h1>💎 DIAMOND KING STORE</h1>
+<p>Premium Diamond Top-Up Store</p>
+</header>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="container">
+<div class="login">
+<h2>WELCOME BACK!</h2>
+<p>Login to Your Account</p>
+
+<form id="loginForm">
+<input
+ type="email"
+ id="email"
+ placeholder="Enter Your Email"
+ autocomplete="username"
+ required>
+
+<input
+ type="password"
+ id="password"
+ placeholder="Enter Your Password"
+ autocomplete="current-password"
+ required>
+
+<button type="submit">LOGIN</button>
+</form>
+<p id="loginMessage"></p>
+<p style="color:#9da9bd;font-size:12px">
+Secure Customer Login
+</p>
+</div>
+</div>
+
+<!-- STORE PAGE -->
+<div id="storePage" class="container hidden">
+
+<h2>Welcome to Diamond King Store 💎</h2>
+<p>Select your Diamond Package</p>
+
+<div class="packages">
+
+<div class="card">
+<h3>100 Diamonds</h3>
+<p class="price">PKR 100</p>
+<button onclick="buy('100 Diamonds',100)">Buy Now</button>
+</div>
+
+<div class="card">
+<h3>310 Diamonds</h3>
+<p class="price">PKR 300</p>
+<button onclick="buy('310 Diamonds',300)">Buy Now</button>
+</div>
+
+<div class="card">
+<h3>520 Diamonds</h3>
+<p class="price">PKR 500</p>
+<button onclick="buy('520 Diamonds',500)">Buy Now</button>
+</div>
+
+<div class="card">
+<h3>1060 Diamonds</h3>
+<p class="price">PKR 1000</p>
+<button onclick="buy('1060 Diamonds',1000)">Buy Now</button>
+</div>
+
+</div>
+
+<div class="panel">
+<h2>Place Your Order</h2>
+
+<form id="orderForm">
+<input id="playerUID"
+ placeholder="Enter Free Fire Player UID" required>
+
+<input id="selectedPackage"
+ placeholder="Selected Package" readonly required>
+
+<input id="selectedPrice"
+ placeholder="Price PKR" readonly required>
+
+<select id="paymentMethod">
+<option>JazzCash</option>
+<option>Easypaisa</option>
+</select>
+
+<input id="transactionID"
+ placeholder="Payment Transaction ID" required>
+
+<button type="submit">SUBMIT ORDER</button>
+</form>
+
+<p id="orderMessage"></p>
+</div>
+
+<button class="logout" onclick="logout()">LOGOUT</button>
+
+</div>
+
+<footer>
+© 2026 Diamond King Store
+</footer>
+
+<script>
+const loginPage=document.getElementById("loginPage");
+const storePage=document.getElementById("storePage");
+
+document.getElementById("loginForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const email=document.getElementById("email").value;
+ const password=document.getElementById("password").value;
+
+ // Demo-only local login.
+ // Replace with secure server authentication before launch.
+ if(email && password.length>=8){
+   sessionStorage.setItem("customerLoggedIn","true");
+   loginPage.classList.add("hidden");
+   storePage.classList.remove("hidden");
+ }else{
+   document.getElementById("loginMessage").textContent=
+   "Please enter a valid email and password (8+ characters).";
+ }
+});
+
+function buy(name,price){
+ document.getElementById("selectedPackage").value=name;
+ document.getElementById("selectedPrice").value=price;
+ document.getElementById("orderForm")
+ .scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("orderForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+ document.getElementById("orderMessage").textContent=
+ "Order prepared. Payment verification is not connected yet.";
+});
+
+function logout(){
+ sessionStorage.removeItem("customerLoggedIn");
+ location.reload();
+}
+
+if(sessionStorage.getItem("customerLoggedIn")==="true"){
+ loginPage.classList.add("hidden");
+ storePage.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
+
 
   <form action="https://submit-form.com/DhnLHhLWv"
         method="POST">
